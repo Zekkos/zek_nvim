@@ -6,7 +6,10 @@ return {
   {
     "nvim-tree/nvim-tree.lua",
     lazy = false,
-    opts = {},
+    opts = {
+      -- Explorer on the right-hand side of the window (default is "left").
+      view = { side = "right" },
+    },
     keys = {
       { "<leader>T", "<cmd>NvimTreeToggle<cr>", desc = "File Explorer (nvim-tree)" },
     },
@@ -20,6 +23,20 @@ return {
     "folke/snacks.nvim",
     opts = {
       explorer = { replace_netrw = false },
+    },
+  },
+
+  -- noice.nvim renders LSP progress ("Pyright: ...", sent as `$/progress` on
+  -- every edit) in a spinner in the bottom-right corner. Neovim's own default
+  -- handler only records it in `client.progress`; noice is what displays it.
+  -- Disabled here for all servers, not just pyright.
+  -- (Re-enable with `lsp = { progress = { enabled = true } }`.)
+  {
+    "folke/noice.nvim",
+    opts = {
+      lsp = {
+        progress = { enabled = false },
+      },
     },
   },
 
